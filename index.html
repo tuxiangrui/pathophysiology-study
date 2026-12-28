@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>病理生理学（第2版）考前自测 · 互动闪卡 & 关键词挖空</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --surface: #f1f4f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.11);
+      --primary-hover: rgba(37, 99, 235, 0.2);
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --border: #2b374b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --primary-hover: rgba(96, 165, 250, 0.24);
+      --primary-fg: #0b1120;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 24px 24px 56px; gap: 16px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    .header { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .header-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    button.btn-primary:hover { opacity: 0.9; }
+    button.btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    button.btn-ghost:hover { color: var(--text); border-color: transparent; }
+    button.btn-danger:hover { color: var(--error); border-color: var(--error); }
+    button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    /* Progress */
+    .stats-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .stats-items { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stat-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    .dot-success { background: var(--success); }
+    .dot-warning { background: var(--warning); }
+    .dot-error { background: var(--error); }
+    .dot-muted { background: var(--border); }
+    .pct { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--primary); }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; display: flex; }
+    .progress-seg { height: 100%; transition: width 0.3s ease; }
+
+    /* Tabs */
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .tabs button:hover { color: var(--text); }
+    .tabs button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    #btn-toggle-filters { display: inline-flex; }
+    @media (min-width: 640px) { #btn-toggle-filters { display: none; } }
+
+    /* Filters */
+    .filters {
+      padding: 12px 14px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .filters.open { display: flex; }
+    @media (min-width: 640px) { .filters { display: flex; } }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-label { color: var(--muted); font-weight: 600; }
+    .filter-sep { display: none; color: var(--border); }
+    @media (min-width: 640px) { .filter-sep { display: inline; } }
+    select {
+      font-family: inherit;
+      font-size: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      outline: none;
+    }
+    select:focus { border-color: var(--primary); }
+
+    /* Study Card */
+    .study-card { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 640px) { .study-card { padding: 24px 26px; gap: 16px; } }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-term { background: var(--primary); color: var(--primary-fg); }
+    .badge-short { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .badge-topic { background: var(--surface); color: var(--muted); border-color: var(--border); font-weight: 500; }
+    .badge-mastered { color: var(--success); border-color: var(--success); background: transparent; }
+    .badge-hard { color: var(--warning); border-color: var(--warning); background: transparent; }
+    .badge-again { color: var(--error); border-color: var(--error); background: transparent; }
+    .counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); }
+
+    .question-title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+    @media (min-width: 640px) { .question-title { font-size: 20px; } }
+    .question-source { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
+    /* Hint */
+    .hint-toggle {
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hint-toggle:hover { text-decoration: underline; border: none; }
+    .hint-box {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Flashcard Cover & Answer Box */
+    .flashcard-cover {
+      border: 1.5px dashed var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 36px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .flashcard-cover:hover { border-color: var(--primary); }
+    .flashcard-cover p { margin: 0; }
+    .flashcard-cover .cover-title { font-weight: 700; font-size: 14px; }
+    .flashcard-cover .cover-sub { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    .cloze-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cloze-actions { display: flex; gap: 6px; }
+
+    .answer-body {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+    .answer-body p { margin: 0 0 8px; }
+    .answer-body p:last-child { margin-bottom: 0; }
+
+    .cloze-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 7px;
+      margin: 1px 2px;
+      border-radius: 6px;
+      border: 1px dashed var(--primary);
+      background: var(--primary-soft);
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      min-width: 44px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      vertical-align: baseline;
+    }
+    .cloze-blank::after {
+      content: "点击显示";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .cloze-blank:hover { background: var(--primary-hover); }
+    .cloze-blank.revealed {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-style: solid;
+      user-select: text;
+    }
+    .cloze-blank.revealed::after { display: none; }
+
+    .hl-key {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Footer controls */
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .card-footer { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .rate-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rate-btn { flex: 1; text-align: center; padding: 7px 12px; }
+    @media (min-width: 640px) { .rate-btn { flex: none; } }
+    .rate-again { border-color: var(--error); color: var(--error); background: transparent; }
+    .rate-again:hover { background: var(--error); color: #fff; }
+    .rate-hard { border-color: var(--warning); color: var(--warning); background: transparent; }
+    .rate-hard:hover { background: var(--warning); color: #fff; }
+    .rate-mastered { border-color: var(--success); color: var(--success); background: transparent; }
+    .rate-mastered:hover { background: var(--success); color: #fff; }
+
+    .nav-group { display: flex; justify-content: space-between; gap: 8px; }
+    @media (min-width: 640px) { .nav-group { justify-content: flex-end; } }
+    .nav-group button { padding: 7px 14px; }
+
+    .kbd-hint { display: none; text-align: center; font-size: 12px; color: var(--muted); }
+    @media (min-width: 640px) { .kbd-hint { display: block; } }
+    kbd {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    /* Overview */
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .overview-grid { grid-template-columns: 1fr 1fr; } }
+    .overview-item {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .overview-item:hover { border-color: var(--primary); }
+    .overview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .overview-tag { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .overview-q { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .overview-preview {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-weight: 400;
+    }
+
+    .empty-box { padding: 36px 20px; text-align: center; }
+    .empty-box p { margin: 0 0 8px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card header">
+      <div class="header-top">
+        <div>
+          <h1 class="title">病理生理学（第2版）考前自测</h1>
+          <p class="subtitle">16 个名词解释 + 16 个简答题 · 核对修正版 · 主动回忆与踩分点挖空</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-theme" title="切换深色/浅色主题">深色模式</button>
+          <button id="btn-shuffle" title="随机打乱题目顺序">顺序出题</button>
+          <button id="btn-reset" class="btn-danger" title="清空本地掌握记录">重置进度</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats-row">
+          <div class="stats-items">
+            <span class="stat-item"><span class="dot dot-success"></span>已掌握 <strong id="stat-mastered">0</strong></span>
+            <span class="stat-item"><span class="dot dot-warning"></span>模糊 <strong id="stat-hard">0</strong></span>
+            <span class="stat-item"><span class="dot dot-error"></span>没记住 <strong id="stat-again">0</strong></span>
+            <span class="stat-item" style="color:var(--muted)">未学 <strong id="stat-unseen">32</strong></span>
+          </div>
+          <span id="stat-pct" class="pct">0% 已掌握</span>
+        </div>
+        <div class="progress-track" style="margin-top:8px;">
+          <div id="bar-mastered" class="progress-seg" style="background:var(--success);width:0%"></div>
+          <div id="bar-hard" class="progress-seg" style="background:var(--warning);width:0%"></div>
+          <div id="bar-again" class="progress-seg" style="background:var(--error);width:0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Tabs -->
+    <div class="toolbar-row">
+      <div class="tabs">
+        <button data-mode="cloze" class="mode-tab active">关键词挖空自测</button>
+        <button data-mode="flashcard" class="mode-tab">闪卡背诵模式</button>
+        <button data-mode="overview" class="mode-tab">全32题总览</button>
+      </div>
+      <button id="btn-toggle-filters">筛选题目 ▾</button>
+    </div>
+
+    <!-- Filters -->
+    <section id="filters-panel" class="card filters">
+      <div class="filter-group">
+        <span class="filter-label">题型:</span>
+        <button data-type="all" class="filter-type active">全部(32)</button>
+        <button data-type="term" class="filter-type">名词解释(16)</button>
+        <button data-type="short" class="filter-type">简答题(16)</button>
+      </div>
+      <span class="filter-sep">|</span>
+      <div class="filter-group">
+        <span class="filter-label">状态:</span>
+        <button data-status="all" class="filter-status active">全部</button>
+        <button data-status="unmastered" class="filter-status">只看未掌握</button>
+        <button data-status="again" class="filter-status">只看错题</button>
+      </div>
+      <span class="filter-sep">|</span>
+      <label class="filter-group">
+        <span class="filter-label">专题:</span>
+        <select id="filter-topic">
+          <option value="all">全部专题</option>
+          <option value="绪论与死亡">绪论与死亡 (3)</option>
+          <option value="水电解质与酸碱">水电解质与酸碱 (6)</option>
+          <option value="发热">发热 (3)</option>
+          <option value="缺氧">缺氧 (5)</option>
+          <option value="休克与DIC">休克与DIC (7)</option>
+          <option value="心肺功能">心肺功能 (3)</option>
+          <option value="肝肾功能">肝肾功能 (5)</option>
+        </select>
+      </label>
+    </section>
+
+    <!-- Study Stage -->
+    <main id="study-stage" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="empty-state" class="card empty-box hidden">
+        <p style="font-weight:700;">当前筛选条件下没有题目了</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">太棒了，或者你可以切回“全部”继续复习。</p>
+        <button id="btn-clear-filters" class="btn-primary">查看全部 32 题</button>
+      </div>
+
+      <div id="card-container" class="card study-card">
+        <div class="card-meta">
+          <div class="badges">
+            <span id="card-type-badge" class="badge"></span>
+            <span id="card-topic-badge" class="badge badge-topic"></span>
+            <span id="card-status-badge" class="badge hidden"></span>
+          </div>
+          <span id="card-counter" class="counter">1 / 32</span>
+        </div>
+
+        <div>
+          <h2 id="card-question" class="question-title"></h2>
+          <p id="card-source" class="question-source"></p>
+        </div>
+
+        <div>
+          <button id="btn-hint" class="hint-toggle">显示记忆口诀 / 逻辑链提示 (H)</button>
+          <div id="hint-box" class="hint-box hidden"></div>
+        </div>
+
+        <div>
+          <div id="flashcard-cover" class="flashcard-cover hidden">
+            <p class="cover-title">先在脑海里复述一遍，再点击翻看标准答案</p>
+            <p class="cover-sub">快捷键：按 <kbd>Space</kbd> 翻转</p>
+          </div>
+
+          <div id="answer-content-box">
+            <div id="cloze-toolbar" class="cloze-toolbar">
+              <span>点击虚线空位逐个核对（已翻开 <strong id="cloze-progress" style="color:var(--text)">0/0</strong>）</span>
+              <div class="cloze-actions">
+                <button id="btn-reveal-all">全部显示 (Space)</button>
+                <button id="btn-hide-all">全部遮盖</button>
+              </div>
+            </div>
+            <div id="answer-body" class="answer-body"></div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="rate-group">
+            <span style="font-size:12px;color:var(--muted);">掌握度:</span>
+            <button data-rate="again" class="rate-btn rate-again">1 没记住</button>
+            <button data-rate="hard" class="rate-btn rate-hard">2 有点模糊</button>
+            <button data-rate="mastered" class="rate-btn rate-mastered">3 已掌握</button>
+          </div>
+          <div class="nav-group">
+            <button id="btn-prev">← 上一题</button>
+            <button id="btn-next" class="btn-primary">下一题 →</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="kbd-hint">
+        快捷键：<kbd>←</kbd> / <kbd>→</kbd> 切题 · <kbd>Space</kbd> 翻牌/显示全部空位 · <kbd>H</kbd> 口诀提示 · <kbd>1/2/3</kbd> 标记掌握度
+      </p>
+    </main>
+
+    <!-- Overview Stage -->
+    <section id="overview-stage" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <input id="overview-search" class="search-input" type="text" placeholder="搜索题目、关键词或数值（如 5.5、60、反常性、氨中毒）..." />
+      <div id="overview-list" class="overview-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const CARDS = [
+      // ==================== 名词解释 (16题) ====================
+      {
+        id: "t1", type: "term", num: "名解 1", topic: "绪论与死亡",
+        question: "病理生理学",
+        source: "第一章 绪论 → 第一节 病理生理学的任务、地位及特点 | 索引第1页",
+        hint: "抓三个核心词：疾病全过程（发生、发展、转归）+ 查什么（功能、代谢改变）+ 找什么（规律及机制）。",
+        lines: [
+          "是一门研究疾病{{发生、发展和转归}}过程中机体{{功能和代谢改变}}的{{规律及其机制}}的学科。"
+        ]
+      },
+      {
+        id: "t2", type: "term", num: "名解 2", topic: "绪论与死亡",
+        question: "基本病理过程",
+        source: "第二章 疾病概论 → 第一节；第一章 绪论 → 第二节 | 索引第6页",
+        hint: "记住“多病共有、成套出现”——如缺氧、休克、发热、水肿，它们是跨疾病的通用模块。",
+        lines: [
+          "是指{{多种不同疾病}}中可能出现的、{{共同的、成套的}}{{功能、代谢和结构}}异常变化。"
+        ]
+      },
+      {
+        id: "t3", type: "term", num: "名解 3", topic: "休克与DIC",
+        question: "休克",
+        source: "第十二章 休克 → 第一节 概述 | 索引第157页",
+        hint: "逻辑链：强烈致病因素 → 有效循环血量骤降 → 微循环灌流严重不足 → 细胞损伤与多器官障碍/衰竭。",
+        lines: [
+          "是指机体在严重失血或失液、创伤或烧伤、感染等强烈致病因素作用下，{{有效循环血量急剧减少}}，{{组织微循环灌流量严重不足}}，引起{{细胞损伤和多器官功能障碍甚至衰竭}}的全身血液循环和微循环调节紊乱性病理过程。"
+        ]
+      },
+      {
+        id: "t4", type: "term", num: "名解 4", topic: "休克与DIC",
+        question: "DIC（弥散性血管内凝血）",
+        source: "第十一章 凝血与抗凝血平衡紊乱 → 第四节 | 索引第150页",
+        hint: "核心剧情：“先凝后溶”——微血管损伤→广泛微血栓→耗光血小板和凝血因子→继发纤溶增强→出血+休克+器官障碍。",
+        lines: [
+          "是一种可由多种原因引起，以{{凝血功能异常}}为主要特征的复杂病理生理过程。",
+          "具体是指在许多疾病的基础上，各种致病因素损伤微血管体系，引起大量促凝物质入血，凝血功能过度活化，凝血与抗凝血系统功能失衡，{{微血管内形成广泛的微血栓}}，进而{{血小板、凝血因子被大量消耗}}，引发{{继发性纤维蛋白溶解功能增强}}，发生的一种全身性{{血栓—出血综合征}}。",
+          "主要表现为{{出血、休克、器官功能障碍}}与临床危急异常变化的病理过程。"
+        ]
+      },
+      {
+        id: "t5", type: "term", num: "名解 5", topic: "缺氧",
+        question: "缺氧",
+        source: "第十章 缺氧（章首概述）| 索引未收录",
+        hint: "两条路导致缺氧：① 拿不到足够的氧（供氧不足）；② 拿到了但用不了（用氧障碍）。",
+        lines: [
+          "组织因{{得不到充足的氧}}，或{{不能够充分利用氧}}，而引起细胞发生{{功能代谢和形态结构}}异常变化的病理过程。"
+        ]
+      },
+      {
+        id: "t6", type: "term", num: "名解 6", topic: "缺氧",
+        question: "发绀",
+        source: "第十章 缺氧 → 第二节 一、低张性缺氧 | 索引未收录",
+        hint: "记两个精准数字：脱氧血红蛋白从正常 2.6 g/dl → 涨到 5 g/dl 以上 → 皮肤黏膜变青紫色。",
+        lines: [
+          "{{低张性缺氧}}时，毛细血管中氧合血红蛋白浓度下降，当{{脱氧血红蛋白}}浓度由正常时的 {{2.6g/dl}} 增加到 {{5g/dl}} 以上时，皮肤和黏膜呈现{{青紫色}}。"
+        ]
+      },
+      {
+        id: "t7", type: "term", num: "名解 7", topic: "水电解质与酸碱",
+        question: "水肿",
+        source: "第四章 水、电解质代谢紊乱 → 第二节 四、水肿 | 索引第47页",
+        hint: "最简短的名解！注意位置是“组织间隙”或“体腔”（细胞内水多叫细胞水肿，不归于此定义）。",
+        lines: [
+          "是指{{过多的液体}}积聚在{{组织间隙或体腔}}中。"
+        ]
+      },
+      {
+        id: "t8", type: "term", num: "名解 8", topic: "心肺功能",
+        question: "2型呼吸衰竭",
+        source: "第十五章 呼吸功能不全（章首概述）| 索引第203页",
+        hint: "别漏三个前提条件“海平面、静息状态、呼吸空气”！血气口诀：“氧低60，碳高50”。",
+        lines: [
+          "是指{{外呼吸功能}}严重障碍，导致在{{海平面、静息状态、呼吸空气}}条件下，动脉血氧分压（{{PaO₂}}）低于 {{60 mmHg}}，同时伴有动脉血二氧化碳分压（{{PaCO₂}}）高于 {{50 mmHg}} 的病理过程。"
+        ]
+      },
+      {
+        id: "t9", type: "term", num: "名解 9", topic: "肝肾功能",
+        question: "肝性脑病",
+        source: "第十六章 肝功能不全 → 第三节 肝性脑病 | 索引第225页",
+        hint: "必备前提“排除其他已知脑疾病”；表现分早晚：早（人格/智力/意识）→ 晚（不可逆肝昏迷/死亡）。",
+        lines: [
+          "是指在{{排除其他已知脑疾病}}前提下，继发于{{肝功能障碍}}的一系列{{神经精神综合症}}。",
+          "肝性脑病早期表现为{{人格改变、智力衰弱、意识障碍}}等，晚期发生{{不可逆性肝昏迷}}甚至死亡。"
+        ]
+      },
+      {
+        id: "t10", type: "term", num: "名解 10", topic: "水电解质与酸碱",
+        question: "高钾血症",
+        source: "第四章 水、电解质代谢紊乱 → 第三节 钾代谢紊乱 | 索引第53页",
+        hint: "正常血钾 3.5~5.5 mmol/L，超过上限 5.5 mmol/L 即为高钾血症。",
+        lines: [
+          "血钾浓度超过 {{5.5mmol/L}} 即为高钾血症。"
+        ]
+      },
+      {
+        id: "t11", type: "term", num: "名解 11", topic: "缺氧",
+        question: "循环性缺氧",
+        source: "第十章 缺氧 → 第二节 三、循环性缺氧 | 索引未收录",
+        hint: "血液本身不缺氧，是“运送动力不够”（低动力性缺氧）→ 灌流量不足 → 供氧减少。",
+        lines: [
+          "是指由于{{血液循环障碍}}，组织的{{血液灌流量不足}}，致使组织细胞{{供氧量减少}}而引起的缺氧，称为循环性缺氧，也称{{低动力性缺氧}}。"
+        ]
+      },
+      {
+        id: "t12", type: "term", num: "名解 12", topic: "缺氧",
+        question: "组织性缺氧",
+        source: "第十章 缺氧 → 第二节 四、组织性缺氧 | 索引未收录",
+        hint: "氧送到了但细胞“吃不进去”——关键词：生物氧化障碍 + 利用氧的能力下降。",
+        lines: [
+          "由于各种原因引起的{{生物氧化障碍}}，使组织、细胞{{利用氧的能力下降}}而引起的缺氧。"
+        ]
+      },
+      {
+        id: "t13", type: "term", num: "名解 13", topic: "发热",
+        question: "内生致热原",
+        source: "第八章 发热 → 第二节 二、内生致热原 | 索引第110页",
+        hint: "一句话主谓宾：产 EP 细胞 + 在发热激活物作用下 → 产生释放引起体温升高的物质（EP）。",
+        lines: [
+          "{{产 EP 细胞}}在{{发热激活物}}的作用下，产生和释放的能引起{{体温升高}}的物质，称为 {{EP}}。"
+        ]
+      },
+      {
+        id: "t14", type: "term", num: "名解 14", topic: "肝肾功能",
+        question: "尿毒症",
+        source: "第十七章 肾功能不全 → 第四节 尿毒症 | 索引第233页",
+        hint: "三个层次：最严重阶段 + “三乱一失调”（水/电解质/酸碱+内分泌）+ 毒物蓄积 → 自体中毒。",
+        lines: [
+          "急、慢性肾功能衰竭发展到{{最严重阶段}}，除存在{{水、电解质和酸碱平衡紊乱}}及{{内分泌功能失调}}外，还有{{代谢终产物和内源性毒物}}在体内蓄积，从而引起一系列{{自体中毒}}症状。"
+        ]
+      },
+      {
+        id: "t15", type: "term", num: "名解 15", topic: "水电解质与酸碱",
+        question: "代谢性酸中毒",
+        source: "第五章 酸碱平衡和酸碱平衡紊乱 → 第三节 | 索引第73页",
+        hint: "核心特征记住两点：血浆 HCO₃⁻ 原发性降低 + 血液 pH 降低。",
+        lines: [
+          "是指由于被酸负荷消耗或直接丢失等原因引起的以{{血浆 HCO₃⁻ 原发性降低}}，{{血液 pH 降低}}为特征的酸碱平衡紊乱。"
+        ]
+      },
+      {
+        id: "t16", type: "term", num: "名解 16", topic: "肝肾功能",
+        question: "急性肾损伤（AKI）",
+        source: "第十七章 肾功能不全 → 第二节 急性肾功能衰竭 | 索引第236页",
+        hint: "诊断标准数字口诀：“48小时升0.3，7天翻1.5倍，尿少0.5超6小时”。",
+        lines: [
+          "是指由多种病因引起的肾功能{{短期内快速下降}}而出现的临床综合征（为强调早期诊断与早期治疗，由急性肾功能衰竭更名而来）。",
+          "诊断标准（满足其一）：{{48小时}}内肾功能急剧下降、血肌酐绝对值升高 {{≥ 0.3 mg/dl}}；或 {{7 天}}内血肌酐增至基础值的 {{1.5 倍及以上}}；或尿量 {{< 0.5 ml/(kg·h)}} 持续超过 {{6 小时}}。"
+        ]
+      },
+
+      // ==================== 简答题 (16题) ====================
+      {
+        id: "s1", type: "short", num: "简答 1", topic: "休克与DIC",
+        question: "休克按始动环节分为哪几个？",
+        source: "第十二章 休克 → 第二节 一、按始动环节分类 | 索引第158-159页",
+        hint: "把循环想象成“水-管-泵”：缺水（低血容量）、管太松（分布异常/血管源性）、泵坏了（心源性）。",
+        lines: [
+          "按始动环节分为 3 类：",
+          "1. {{低血容量性休克}}：常见病因为失血、失液、烧伤或创伤等。",
+          "2. {{分布异常性休克}}（亦称{{血管源性休克}}）：具体分为神经源性休克、过敏性休克和{{脓毒性休克}}（最常见）。",
+          "3. {{心源性休克}}：概括为{{心肌源性病因}}（心脏本身病变）和{{非心肌源性病因}}（压力性或阻塞性病因及心脏射血受阻的病变）。"
+        ]
+      },
+      {
+        id: "s2", type: "short", num: "简答 2", topic: "休克与DIC",
+        question: "DIC 的常见病因有哪些？",
+        source: "第十一章 → 第四节 一、2. 发病因素及表11-1 | 索引第150页",
+        hint: "口诀“感肿创产全其他”（感染最常见最重要，肿瘤、创伤手术、产科、全身各系统、其他）。",
+        lines: [
+          "课本共列为 6 大类：",
+          "1. {{感染性疾病}}（最常见、最重要的原因）；",
+          "2. {{恶性肿瘤}}（同样是诱发 DIC 发生的常见原因）；",
+          "3. {{创伤及手术}}（正文将毒蛇咬伤归于此项）；",
+          "4. {{产科疾病}}（表11-1 写作妇产科疾病）；",
+          "5. {{全身各系统疾病}}；",
+          "6. {{其他}}（如毒蛇/有毒动物/昆虫叮咬、异型输血溶血反应、严重输液反应、一氧化碳中毒、癫痫持续状态、新生儿硬肿病等）。"
+        ]
+      },
+      {
+        id: "s3", type: "short", num: "简答 3", topic: "发热",
+        question: "简述发热时体温上升期热代谢的特点、机制和临床表现。",
+        source: "第八章 发热 → 第三节 一、体温上升期 | 索引第109页",
+        hint: "联想自己发烧刚开始发冷打哆嗦的样子：血管缩→苍白畏寒；竖毛肌缩→鸡皮疙瘩；骨骼肌缩→寒战产热。",
+        lines: [
+          "1. 热代谢特点：{{散热减少，产热增加}}，{{产热大于散热}}，体温升高。",
+          "2. 机制：",
+          "• 散热减少：{{交感神经兴奋}}到达散热中枢，引起{{皮肤血管收缩和血流减少}}，导致皮肤温度降低，散热随之减少。",
+          "• 产热增加：来自 {{POAH 热敏神经元}}对寒战的抑制被解除，且皮肤温度下降可刺激冷感受器兴奋{{寒战中枢}}，引起寒战（产热量可增加 {{4~5 倍}}）及代谢率增高。",
+          "3. 临床表现：{{畏寒、皮肤苍白、寒战、“鸡皮疙瘩”}}（竖毛肌收缩）。"
+        ]
+      },
+      {
+        id: "s4", type: "short", num: "简答 4", topic: "绪论与死亡",
+        question: "简述脑死亡的概念以及判定标准。",
+        source: "第二章 疾病概论 → 第四节 二、死亡 | 索引第15页",
+        hint: "5条判定标准缩字口诀：“呼、昏、反、电、血”（自主呼吸停止是首要指标，人工呼吸15分钟）。",
+        lines: [
+          "• 概念：是指{{全脑功能}}（包括大脑、间脑和脑干）不可逆的永久性丧失以及机体作为一个整体功能的永久性停止（与“植物状态”最根本区别在于植物状态患者仍保持{{自主呼吸功能}}）。",
+          "• 判断标准（5条）：",
+          "1. {{自主呼吸停止}}（进行 {{15 分钟}}人工呼吸仍无自主呼吸，为临床脑死亡的{{首要指标}}）；",
+          "2. {{不可逆性深度昏迷}}和大脑无反应性；",
+          "3. {{脑干神经反射消失}}（瞳孔散大或固定，瞳孔对光、角膜、咳嗽、吞咽反射消失）；",
+          "4. {{脑电波消失}}；",
+          "5. {{脑血液循环完全停止}}。"
+        ]
+      },
+      {
+        id: "s5", type: "short", num: "简答 5", topic: "水电解质与酸碱",
+        question: "低血钾对酸碱平衡有哪些影响？",
+        source: "第四章 → 第三节 低钾血症对酸碱平衡的影响 | 索引第50页",
+        hint: "双线逻辑：① 血里缺K⁺→细胞内K⁺出来、H⁺进去→血碱中毒；② 肾小管缺K⁺→少排K⁺改排H⁺→尿变酸（反常性酸性尿）。",
+        lines: [
+          "低钾血症可引起{{碱中毒}}，并伴有{{反常性酸性尿}}：",
+          "1. 细胞内 {{K⁺ 移到细胞外}}、细胞外 {{H⁺ 移向细胞内}}，导致细胞外液 H⁺ 浓度降低而发生{{碱中毒}}；",
+          "2. 肾小管上皮细胞内 K⁺ 浓度降低，导致肾小管 {{Na⁺-K⁺ 交换减弱}}、{{Na⁺-H⁺ 交换增强}}，随尿排出 H⁺ 增加，尿液呈酸性，称为{{反常性酸性尿}}。"
+        ]
+      },
+      {
+        id: "s6", type: "short", num: "简答 6", topic: "缺氧",
+        question: "缺氧有哪四种类型？",
+        source: "第十章 缺氧 → 第二节 缺氧的类型 | 索引未收录",
+        hint: "按氧从空气到细胞的路线记：吸入不够（低张）→ 血红蛋白运不了（血液）→ 血流慢（循环）→ 细胞用不了（组织）。",
+        lines: [
+          "1. {{低张性缺氧}}（又称乏氧性缺氧）；",
+          "2. {{血液性缺氧}}（由贫血引起者也称贫血性缺氧）；",
+          "3. {{循环性缺氧}}（也称低动力性缺氧）；",
+          "4. {{组织性缺氧}}。"
+        ]
+      },
+      {
+        id: "s7", type: "short", num: "简答 7", topic: "休克与DIC",
+        question: "失血性休克发生后微循环变化分为哪几期？",
+        source: "第十二章 休克 → 第三节 微循环变化与机制 | 索引第163、165、166页",
+        hint: "三期核心12字：缺血期“少灌少流，灌少于流” → 淤血期“灌而少流，灌大于流” → 衰竭期“不灌不流”。",
+        lines: [
+          "分为 3 期：",
+          "1. {{微循环缺血期}}（休克早期 / 缺血性缺氧期 / 休克代偿期）：{{少灌少流，灌少于流}}。",
+          "2. {{微循环淤血期}}（休克进展期 / 淤血性缺氧期 / 可逆性失代偿期）：{{灌而少流，灌大于流}}。",
+          "3. {{微循环衰竭期}}（休克晚期 / 弥散性血管内凝血期 / 休克难治期 / 不可逆期）：{{血流停止，不灌不流}}，毛细血管无复流，组织缺氧、缺营养（微血管内可形成 {{DIC 及广泛微血栓}}）。"
+        ]
+      },
+      {
+        id: "s8", type: "short", num: "简答 8", topic: "休克与DIC",
+        question: "DIC 有哪四项表现？",
+        source: "第十一章 → 第四节 一、1. 定义及三、功能与代谢变化 | 索引第150页",
+        hint: "口诀“出休器溶”——出血（最常见最突出80%~90%）、休克、器官功能障碍、微血管病性溶血性贫血。",
+        lines: [
+          "按定义概括的 4 项临床危象：",
+          "1. {{出血}}（最常见、最突出，发生率 {{80%~90%}}）；",
+          "2. {{休克}}（与低血压）；",
+          "3. {{器官功能障碍}}；",
+          "4. {{微血管病性溶血性贫血}}（溶血）。",
+          "（注：课本第三节按 5 个小标题分述，另单列“血栓栓塞”。）"
+        ]
+      },
+      {
+        id: "s9", type: "short", num: "简答 9", topic: "心肺功能",
+        question: "Ⅱ型呼吸衰竭的诊断标准。",
+        source: "第十五章 呼吸功能不全（章首概述）| 索引第203页",
+        hint: "和名解第8题完全联动：3个前提（海平面、静息、吸空气）+ 2个血气值（PaO₂<60、PaCO₂>50）。",
+        lines: [
+          "1. 前提条件：在{{海平面、静息状态、吸入空气}}条件下；",
+          "2. 血气诊断指标：{{PaO₂ < 60 mmHg}}，同时伴有 {{PaCO₂ > 50 mmHg}}。",
+          "（注：当吸入气氧浓度 FiO₂ < 21% 时，可用呼吸衰竭指数 RFI = PaO₂ / FiO₂，如 {{RFI ≤ 300 mmHg}} 可诊断呼吸衰竭。）"
+        ]
+      },
+      {
+        id: "s10", type: "short", num: "简答 10", topic: "肝肾功能",
+        question: "急性肾功能衰竭有哪四项主要临床表现？",
+        source: "第十七章 肾功能不全 → 第二节 急性肾功能衰竭 | 索引第236页",
+        hint: "谐音口诀：“水蛋高价带酸” → 水中毒、氮质血症、高钾血症（最危险死因）、代谢性酸中毒。",
+        lines: [
+          "课本在节首明确概括的四项主要临床表现为：",
+          "1. {{水中毒}}；",
+          "2. {{氮质血症}}；",
+          "3. {{高钾血症}}（少尿期{{最危险的并发症}}和死亡主要原因）；",
+          "4. {{代谢性酸中毒}}。",
+          "（注：多数伴少尿 {{< 400 ml/d}} 或无尿 {{< 100 ml/d}}；少尿期课本并列 5 项，首项为“尿的变化”。）"
+        ]
+      },
+      {
+        id: "s11", type: "short", num: "简答 11", topic: "水电解质与酸碱",
+        question: "简述高渗性脱水和低渗性脱水在体液分布和临床表现上的主要差异。",
+        source: "第四章 → 第二节 脱水及表4-2 | 索引第43-45页",
+        hint: "记住核心分水岭：高渗=失水多→水从细胞内往外跑→细胞脱水、口渴、脱水热、不易休克；低渗=失钠多→水往细胞内跑→细胞外液暴跌→早休克、无口渴、脑水肿。",
+        lines: [
+          "1. 体液分布与渗透压差异：",
+          "• 高渗性脱水：{{失水多于失钠}}，血 Na⁺ {{> 150 mmol/L}}，血浆渗透压 {{> 310 mmol/L}}；细胞内、外液均减少，以{{细胞内液减少为主}}（细胞脱水）。",
+          "• 低渗性脱水：{{失钠多于失水}}，血 Na⁺ {{< 135 mmol/L}}，血浆渗透压 {{< 290 mmol/L}}；{{细胞外液显著减少}}，细胞内液增多（细胞水肿）。",
+          "2. 临床表现主要差异：",
+          "• 口渴感：高渗早期{{明显口渴}}；低渗早期{{无口渴}}。",
+          "• 休克与脱水貌：高渗早期{{不易发生休克}}、脱水貌较轻；低渗早期{{易发生外周循环衰竭（休克）}}且脱水貌明显。",
+          "• 尿量与尿钠：高渗早期{{尿量减少、尿比重增高}}；低渗轻症/早期{{尿量一般不减少}}，尿钠肾外原因 < 10 mmol/L、肾性原因 > 20 mmol/L。",
+          "• 中枢与体温：高渗因脑细胞脱水现神经症状及小儿“{{脱水热}}”；低渗因{{脑细胞水肿}}出现神经精神症状。"
+        ]
+      },
+      {
+        id: "s12", type: "short", num: "简答 12", topic: "水电解质与酸碱",
+        question: "酸中毒时机体的代偿调节机制。",
+        source: "第五章 → 第三节 一、（三）机体的代偿调节 | 索引第73页",
+        hint: "按起效快慢排4道防线：“血（立刻）→ 肺（急性最重要，深大呼吸）→ 细胞（2~4h，易高钾）→ 肾（慢性最重要，3~5天）”。",
+        lines: [
+          "1. {{血浆缓冲作用}}；",
+          "2. {{肺的调节作用}}（{{急性代偿最重要}}，引起深大呼吸，{{12~24 小时}}达高峰）；",
+          "3. {{组织细胞的调节作用}}（2~4 小时起效，约半数过多 H⁺ 进入细胞缓冲，细胞内 K⁺ 向细胞外移出易致{{高钾血症}}；慢性时骨钙盐参与缓冲）；",
+          "4. {{肾的调节作用}}（{{慢性代偿最重要}}，肾小管上皮细胞碳酸酐酶和 GT 活性增强，泌 H⁺、泌 NH₃ 及可滴定酸、NH₄⁺ 排出增多，同时 {{HCO₃⁻ 重吸收增多}}，{{3~5 天}}达高峰）。"
+        ]
+      },
+      {
+        id: "s13", type: "short", num: "简答 13", topic: "发热",
+        question: "发热的正调节介质和负调节介质包括哪些？",
+        source: "第八章 发热 → 第二节 三、（三）中枢调节介质 | 索引第109页",
+        hint: "负调节3种口诀“A膜黑”（AVP、膜联蛋白A1、α-MSH）；正调节5种记“PGE、钠钙比、cAMP、CRH、NO”。",
+        lines: [
+          "1. 正调节介质（5 种）：{{PGE / PGE₂}}、{{Na⁺/Ca²⁺ 比值}}、{{cAMP}}、{{CRH}}（双相调节介质）、{{NO}}。",
+          "2. 负调节介质（3 种）：{{AVP}}（精氨酸加压素）、{{α-MSH}}（α-黑素细胞刺激素）、{{膜联蛋白 A1}}（annexin A1 / 脂皮蛋白-1）。"
+        ]
+      },
+      {
+        id: "s14", type: "short", num: "简答 14", topic: "休克与DIC",
+        question: "休克一期（微循环缺血缺氧期）微循环变化的特点及其代偿意义。",
+        source: "第十二章 休克 → 第三节 一、微循环缺血期 | 索引第163页",
+        hint: "代偿意义记两大块：① 稳血压（4招：外周阻力↑、心输出量↑、自身输血[第一道]、自身输液[第二道]）；② 保心脑（冠脉β多、脑α少）。",
+        lines: [
+          "1. 微循环变化特点：皮肤、腹腔内脏、肾脏的微动脉、后微动脉和毛细血管前括约肌收缩更明显，大量真毛细血管网关闭，血液经直捷通路和动-静脉吻合支回流，总特点为“{{少灌少流，灌少于流}}”。",
+          "2. 代偿意义：",
+          "• {{维持动脉血压}}（4 项机制）：{{外周阻力增高}}、{{心输出量增加}}（前提是心脏本身有足够血供）、{{自身输血}}（第一道防线）、{{自身输液}}（第二道防线）；",
+          "• {{保证心、脑血供}}：冠脉以 {{β 受体}}为主，脑动脉 {{α 受体}}密度低且在动脉压不低于 {{60 mmHg}} 时靠自身调节维持血供。"
+        ]
+      },
+      {
+        id: "s15", type: "short", num: "简答 15", topic: "心肺功能",
+        question: "简述心力衰竭发生的基本机制。",
+        source: "第十四章 心功能不全 → 第三节 二、心力衰竭的发生机制 | 索引第185页",
+        hint: "三大块：“收不了（3点）、舒不开（4点）、不协调（1点）”。",
+        lines: [
+          "1. {{心肌收缩功能降低}}：① {{心肌收缩相关蛋白}}的改变；② {{心肌能量代谢障碍}}；③ {{心肌兴奋-收缩耦联障碍}}。",
+          "2. {{心肌舒张功能障碍}}：① {{Ca²⁺ 复位延缓}}；② {{肌球-肌动蛋白复合体解离障碍}}；③ {{心室舒张势能减少}}；④ {{心室顺应性降低}}。",
+          "3. {{心脏各部舒缩活动不协调}}。"
+        ]
+      },
+      {
+        id: "s16", type: "short", num: "简答 16", topic: "肝肾功能",
+        question: "肝性脑病氨中毒学说的主要依据以及氨对脑的毒性作用的机制。",
+        source: "第十六章 肝功能不全 → 第三节 二、（一）氨中毒学说 | 索引第225页",
+        hint: "毒性3大机制记“递质、能量、细胞膜”：递质改变早于且强于能量障碍；能量抑PD和αKGDH；细胞膜抑Na⁺,K⁺-ATP酶且NH₄⁺和K⁺抢位置。",
+        lines: [
+          "1. 主要依据：1890 年门静脉-下腔静脉吻合动物喂肉实验；肝硬化高氮诱因；约 {{80%}} 患者血氨（正常不超过 {{59 μmol/L}}）及脑脊液氨升高且降血氨治疗有效；以{{星形胶质细胞}}功能受损为基础。",
+          "2. 氨对脑的毒性作用机制（3 大机制）：",
+          "• {{使脑内神经递质发生改变}}（早于且强于能量代谢障碍）：早期抑 αKGDH 使{{谷氨酸增多}}（兴奋性增强）；晚期氨极度增高生成大量谷氨酰胺及 PD 受抑使{{谷氨酸减少}}；同时乙酰胆碱减少，抑制性递质{{谷氨酰胺、GABA 增多}}。",
+          "• {{干扰脑细胞能量代谢}}：抑制{{丙酮酸脱氢酶（PD）}}和 {{α-酮戊二酸脱氢酶（αKGDH）}}，消耗 NADH 和 ATP。",
+          "• {{对神经细胞膜的影响}}：干扰神经细胞膜 {{Na⁺,K⁺-ATP 酶}}活性，且 {{NH₄⁺ 与 K⁺ 竞争}}进入细胞使细胞外 K⁺ 增高。"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "pathophys_study_v1";
+    const THEME_KEY = "pathophys_theme_v1";
+    let mastery = {};
+    try { mastery = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+
+    const state = {
+      mode: "cloze",
+      typeFilter: "all",
+      statusFilter: "all",
+      topicFilter: "all",
+      shuffled: false,
+      order: CARDS.map(c => c.id),
+      index: 0,
+      flipped: false,
+      hintOpen: false,
+      searchQuery: ""
+    };
+
+    const $ = id => document.getElementById(id);
+
+    // Theme init
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      $("btn-theme").textContent = t === "dark" ? "浅色模式" : "深色模式";
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
+    applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+    $("btn-theme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    function saveMastery() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mastery)); } catch (e) {}
+    }
+
+    function getFilteredCards() {
+      const map = Object.fromEntries(CARDS.map(c => [c.id, c]));
+      return state.order.map(id => map[id]).filter(c => {
+        if (state.typeFilter !== "all" && c.type !== state.typeFilter) return false;
+        if (state.topicFilter !== "all" && c.topic !== state.topicFilter) return false;
+        const m = mastery[c.id];
+        if (state.statusFilter === "unmastered" && m === "mastered") return false;
+        if (state.statusFilter === "again" && m !== "again") return false;
+        return true;
+      });
+    }
+
+    function updateStats() {
+      let mastered = 0, hard = 0, again = 0, unseen = 0;
+      CARDS.forEach(c => {
+        const m = mastery[c.id];
+        if (m === "mastered") mastered++;
+        else if (m === "hard") hard++;
+        else if (m === "again") again++;
+        else unseen++;
+      });
+      const total = CARDS.length;
+      $("stat-mastered").textContent = mastered;
+      $("stat-hard").textContent = hard;
+      $("stat-again").textContent = again;
+      $("stat-unseen").textContent = unseen;
+      $("stat-pct").textContent = `${Math.round((mastered / total) * 100)}% 已掌握`;
+      $("bar-mastered").style.width = `${(mastered / total) * 100}%`;
+      $("bar-hard").style.width = `${(hard / total) * 100}%`;
+      $("bar-again").style.width = `${(again / total) * 100}%`;
+    }
+
+    function renderFilterStyles() {
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === state.mode);
+      });
+      document.querySelectorAll(".filter-type").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.type === state.typeFilter);
+      });
+      document.querySelectorAll(".filter-status").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.status === state.statusFilter);
+      });
+      $("btn-shuffle").textContent = state.shuffled ? "已乱序" : "顺序出题";
+      $("btn-shuffle").classList.toggle("active", state.shuffled);
+    }
+
+    function formatLine(text, isCloze) {
+      return text.replace(/\{\{([^}]+)\}\}/g, (_, kw) => {
+        if (isCloze) {
+          return `<span class="cloze-blank" data-cloze="1" tabindex="0" role="button">${kw}</span>`;
+        }
+        return `<span class="hl-key">${kw}</span>`;
+      });
+    }
+
+    function updateClozeCounter() {
+      const blanks = $("answer-body").querySelectorAll("[data-cloze='1']");
+      const revealed = $("answer-body").querySelectorAll("[data-cloze='1'].revealed");
+      $("cloze-progress").textContent = `${revealed.length}/${blanks.length}`;
+    }
+
+    function renderStudyCard() {
+      const list = getFilteredCards();
+      if (!list.length) {
+        $("empty-state").classList.remove("hidden");
+        $("card-container").classList.add("hidden");
+        return;
+      }
+      $("empty-state").classList.add("hidden");
+      $("card-container").classList.remove("hidden");
+
+      if (state.index >= list.length) state.index = 0;
+      if (state.index < 0) state.index = list.length - 1;
+
+      const card = list[state.index];
+      const m = mastery[card.id];
+
+      const typeBadge = $("card-type-badge");
+      typeBadge.textContent = card.num;
+      typeBadge.className = `badge ${card.type === "term" ? "badge-term" : "badge-short"}`;
+
+      $("card-topic-badge").textContent = card.topic;
+
+      const statusBadge = $("card-status-badge");
+      if (m === "mastered") { statusBadge.textContent = "已掌握"; statusBadge.className = "badge badge-mastered"; }
+      else if (m === "hard") { statusBadge.textContent = "有点模糊"; statusBadge.className = "badge badge-hard"; }
+      else if (m === "again") { statusBadge.textContent = "没记住"; statusBadge.className = "badge badge-again"; }
+      else { statusBadge.className = "badge hidden"; }
+
+      $("card-counter").textContent = `${state.index + 1} / ${list.length}`;
+      $("card-question").textContent = card.question;
+      $("card-source").textContent = card.source;
+
+      $("hint-box").textContent = card.hint;
+      $("hint-box").classList.toggle("hidden", !state.hintOpen);
+      $("btn-hint").textContent = state.hintOpen ? "收起记忆提示 (H)" : "显示记忆口诀 / 逻辑链提示 (H)";
+
+      const isCloze = state.mode === "cloze";
+      $("cloze-toolbar").classList.toggle("hidden", !isCloze);
+
+      if (isCloze) {
+        $("flashcard-cover").classList.add("hidden");
+        $("answer-content-box").classList.remove("hidden");
+      } else {
+        $("flashcard-cover").classList.toggle("hidden", state.flipped);
+        $("answer-content-box").classList.toggle("hidden", !state.flipped);
+      }
+
+      $("answer-body").innerHTML = card.lines.map(l => `<p>${formatLine(l, isCloze)}</p>`).join("");
+
+      if (isCloze) {
+        $("answer-body").querySelectorAll("[data-cloze='1']").forEach(el => {
+          const toggle = () => { el.classList.toggle("revealed"); updateClozeCounter(); };
+          el.addEventListener("click", toggle);
+          el.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          });
+        });
+        updateClozeCounter();
+      }
+    }
+
+    function renderOverview() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = getFilteredCards().filter(c => {
+        if (!q) return true;
+        return (c.question + " " + c.topic + " " + c.hint + " " + c.lines.join(" ")).toLowerCase().includes(q);
+      });
+
+      const container = $("overview-list");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card empty-box" style="grid-column:1/-1;color:var(--muted);">没有匹配的考点</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const m = mastery[c.id];
+        const dotCls = m === "mastered" ? "dot-success" : m === "hard" ? "dot-warning" : m === "again" ? "dot-error" : "dot-muted";
+        const preview = c.lines[0].replace(/\{\{|\}\}/g, "");
+        return `
+          <button data-jump="${c.id}" class="overview-item">
+            <div class="overview-head">
+              <span class="overview-tag">${c.num} · ${c.topic}</span>
+              <span class="dot ${dotCls}"></span>
+            </div>
+            <div class="overview-q">${c.question}</div>
+            <p class="overview-preview">${preview}</p>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.jump;
+          state.mode = "cloze";
+          const list = getFilteredCards();
+          const idx = list.findIndex(c => c.id === id);
+          state.index = idx >= 0 ? idx : 0;
+          state.flipped = false;
+          state.hintOpen = false;
+          render();
+        });
+      });
+    }
+
+    function render() {
+      updateStats();
+      renderFilterStyles();
+      const isOverview = state.mode === "overview";
+      $("study-stage").classList.toggle("hidden", isOverview);
+      $("overview-stage").classList.toggle("hidden", !isOverview);
+      if (isOverview) renderOverview();
+      else renderStudyCard();
+    }
+
+    function go(delta) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.index = (state.index + delta + list.length) % list.length;
+      state.flipped = false;
+      state.hintOpen = false;
+      renderStudyCard();
+    }
+
+    function rateCurrent(level) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.index];
+      mastery[card.id] = level;
+      saveMastery();
+      updateStats();
+      const newList = getFilteredCards();
+      if (!newList.length) { renderStudyCard(); return; }
+      const stillIn = newList.some(c => c.id === card.id);
+      if (stillIn) state.index = (state.index + 1) % newList.length;
+      else if (state.index >= newList.length) state.index = 0;
+      state.flipped = false;
+      state.hintOpen = false;
+      renderStudyCard();
+    }
+
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => { state.mode = btn.dataset.mode; state.flipped = false; render(); });
+    });
+    document.querySelectorAll(".filter-type").forEach(btn => {
+      btn.addEventListener("click", () => { state.typeFilter = btn.dataset.type; state.index = 0; state.flipped = false; render(); });
+    });
+    document.querySelectorAll(".filter-status").forEach(btn => {
+      btn.addEventListener("click", () => { state.statusFilter = btn.dataset.status; state.index = 0; state.flipped = false; render(); });
+    });
+    $("filter-topic").addEventListener("change", e => { state.topicFilter = e.target.value; state.index = 0; state.flipped = false; render(); });
+    $("btn-toggle-filters").addEventListener("click", () => $("filters-panel").classList.toggle("open"));
+
+    $("btn-shuffle").addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      if (state.shuffled) {
+        const arr = CARDS.map(c => c.id);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.order = arr;
+      } else {
+        state.order = CARDS.map(c => c.id);
+      }
+      state.index = 0;
+      state.flipped = false;
+      render();
+    });
+
+    $("btn-reset").addEventListener("click", () => {
+      if (!Object.keys(mastery).length) return;
+      if (!confirm("确定要清空所有掌握进度吗？")) return;
+      mastery = {};
+      saveMastery();
+      state.index = 0;
+      state.flipped = false;
+      render();
+    });
+
+    $("btn-clear-filters").addEventListener("click", () => {
+      state.typeFilter = "all"; state.statusFilter = "all"; state.topicFilter = "all";
+      $("filter-topic").value = "all"; state.index = 0; render();
+    });
+
+    $("btn-hint").addEventListener("click", () => {
+      state.hintOpen = !state.hintOpen;
+      $("hint-box").classList.toggle("hidden", !state.hintOpen);
+      $("btn-hint").textContent = state.hintOpen ? "收起记忆提示 (H)" : "显示记忆口诀 / 逻辑链提示 (H)";
+    });
+
+    $("flashcard-cover").addEventListener("click", () => { state.flipped = true; renderStudyCard(); });
+    $("btn-reveal-all").addEventListener("click", () => {
+      $("answer-body").querySelectorAll("[data-cloze='1']").forEach(el => el.classList.add("revealed"));
+      updateClozeCounter();
+    });
+    $("btn-hide-all").addEventListener("click", () => {
+      $("answer-body").querySelectorAll("[data-cloze='1']").forEach(el => el.classList.remove("revealed"));
+      updateClozeCounter();
+    });
+
+    $("btn-prev").addEventListener("click", () => go(-1));
+    $("btn-next").addEventListener("click", () => go(1));
+    document.querySelectorAll(".rate-btn").forEach(btn => btn.addEventListener("click", () => rateCurrent(btn.dataset.rate)));
+    $("overview-search").addEventListener("input", e => { state.searchQuery = e.target.value; renderOverview(); });
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) || state.mode === "overview") return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === " ") {
+        e.preventDefault();
+        if (state.mode === "flashcard") { state.flipped = !state.flipped; renderStudyCard(); }
+        else if (state.mode === "cloze") {
+          const blanks = $("answer-body").querySelectorAll("[data-cloze='1']");
+          const unrevealed = $("answer-body").querySelectorAll("[data-cloze='1']:not(.revealed)");
+          blanks.forEach(el => el.classList.toggle("revealed", unrevealed.length > 0));
+          updateClozeCounter();
+        }
+      } else if (e.key.toLowerCase() === "h") $("btn-hint").click();
+      else if (e.key === "1") rateCurrent("again");
+      else if (e.key === "2") rateCurrent("hard");
+      else if (e.key === "3") rateCurrent("mastered");
+    });
+
+    render();
+  </script>
+</body>
+</html>
